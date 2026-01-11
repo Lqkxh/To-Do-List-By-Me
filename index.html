@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List App - Glassmorphism</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated Background Blobs */
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .blob1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #ff6b9d 0%, #c471f5 100%);
+            top: -100px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+
+        .blob2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #4facfe 0%, #00f2fe 100%);
+            bottom: -100px;
+            right: -100px;
+            animation-delay: 7s;
+        }
+
+        .blob3 {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, #fa709a 0%, #fee140 100%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 14s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(100px, -100px) scale(1.1);
+            }
+            50% {
+                transform: translate(-50px, 100px) scale(0.9);
+            }
+            75% {
+                transform: translate(150px, 50px) scale(1.05);
+            }
+        }
+
+        /* Glassmorphism Container */
+        .container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: white;
+            margin-bottom: 10px;
+            font-size: 32px;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .date {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 20px;
+            font-size: 14px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .view-stats-btn {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 10px 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        .view-stats-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .input-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            animation: fadeIn 1.4s ease-out;
+        }
+
+        #todoInput {
+            flex: 1;
+            padding: 15px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            font-size: 16px;
+            outline: none;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        #todoInput::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        #todoInput:focus {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        #addBtn {
+            padding: 15px 30px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #667eea;
+            border: none;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #addBtn:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        #addBtn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            animation: fadeIn 1.6s ease-out;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: white;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active {
+            background: rgba(255, 255, 255, 0.9);
+            color: #667eea;
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: scale(1.05);
+        }
+
+        .filter-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .stats {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            animation: fadeIn 1.8s ease-out;
+        }
+
+        .stat {
+            flex: 1;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 5px;
+        }
+
+        #todoList {
+            list-style: none;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        #todoList::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        #todoList::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        #todoList::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+        }
+
+        #todoList::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .todo-item {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+            animation: slideInLeft 0.4s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .todo-item:hover {
+            transform: translateX(10px);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .todo-item.completed {
+            opacity: 0.7;
+        }
+
+        .todo-item.completed .todo-text {
+            text-decoration: line-through;
+        }
+
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .checkbox:hover {
+            transform: scale(1.2);
+            border-color: white;
+        }
+
+        .checkbox.checked {
+            background: rgba(255, 255, 255, 0.9);
+            border-color: rgba(255, 255, 255, 0.9);
+            animation: checkBounce 0.4s ease;
+        }
+
+        @keyframes checkBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        .checkbox.checked::after {
+            content: '✓';
+            color: #667eea;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .todo-text {
+            flex: 1;
+            color: white;
+            font-size: 16px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .delete-btn {
+            background: rgba(255, 71, 87, 0.8);
+            backdrop-filter: blur(10px);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 8px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .delete-btn:hover {
+            background: rgba(255, 71, 87, 1);
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+        }
+
+        .delete-btn:active {
+            transform: scale(0.95);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: rgba(255, 255, 255, 0.7);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal.show {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlideUp 0.5s ease-out;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes modalSlideUp {
+            from { 
+                transform: translateY(100px) scale(0.9); 
+                opacity: 0; 
+            }
+            to { 
+                transform: translateY(0) scale(1); 
+                opacity: 1; 
+            }
+        }
+
+        .modal-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .modal-content::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .modal-content::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg) scale(1.1);
+        }
+
+        .weekly-report {
+            text-align: center;
+        }
+
+        .weekly-report h2 {
+            color: white;
+            margin-bottom: 10px;
+            font-size: 28px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .weekly-report .subtitle {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 30px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .rating-container {
+            margin: 30px 0;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .rating-emoji {
+            font-size: 80px;
+            margin: 20px 0;
+            animation: bounce 1s ease-out;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-30px); }
+            60% { transform: translateY(-15px); }
+        }
+
+        .rating-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .rating-description {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 16px;
+        }
+
+        .weekly-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        .weekly-stat {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .weekly-stat:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .weekly-stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .weekly-stat-label {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .chart-container {
+            margin: 30px 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            animation: fadeIn 1.4s ease-out;
+        }
+
+        .chart-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 200px;
+            gap: 10px;
+        }
+
+        .bar-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .bar {
+            width: 100%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.4) 100%);
+            border-radius: 8px 8px 0 0;
+            transition: all 0.5s ease;
+            position: relative;
+            min-height: 20px;
+            animation: barGrow 0.8s ease-out;
+        }
+
+        @keyframes barGrow {
+            from {
+                transform: scaleY(0);
+                opacity: 0;
+            }
+            to {
+                transform: scaleY(1);
+                opacity: 1;
+            }
+        }
+
+        .bar:hover {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.6) 100%);
+            transform: scaleY(1.05);
+        }
+
+        .bar-value {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .bar-label {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+            text-align: center;
+        }
+
+        .motivational-message {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.1) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+            text-align: center;
+            animation: fadeIn 1.6s ease-out;
+        }
+
+        .motivational-message p {
+            font-size: 16px;
+            line-height: 1.6;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .continue-btn {
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #667eea;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .continue-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .continue-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* Sparkle effect */
+        .sparkle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: sparkle 1s ease-out forwards;
+            z-index: 9999;
+        }
+
+        @keyframes sparkle {
+            0% {
+                transform: scale(0) translateY(0);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1) translateY(-100px);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background Blobs -->
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+
+    <div class="container">
+        <h1>✨ My Tasks</h1>
+        <p class="date" id="currentDate"></p>
+        <button class="view-stats-btn" onclick="showWeeklyReport()">📊 View Weekly Report</button>
+
+        <div class="input-container">
+            <input type="text" id="todoInput" placeholder="Add a new task..." />
+            <button id="addBtn">Add</button>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-number" id="totalCount">0</div>
+                <div class="stat-label">Total</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number" id="activeCount">0</div>
+                <div class="stat-label">Active</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number" id="completedCount">0</div>
+                <div class="stat-label">Completed</div>
+            </div>
+        </div>
+
+        <ul id="todoList"></ul>
+    </div>
+
+    <!-- Weekly Report Modal -->
+    <div id="weeklyModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">×</button>
+            <div class="weekly-report">
+                <h2>📈 Weekly Progress Report</h2>
+                <p class="subtitle" id="reportPeriod"></p>
+
+                <div class="rating-container">
+                    <div class="rating-emoji" id="ratingEmoji">🎉</div>
+                    <div class="rating-text" id="ratingText">Excellent!</div>
+                    <div class="rating-description" id="ratingDescription">You're crushing it!</div>
+                </div>
+
+                <div class="weekly-stats">
+                    <div class="weekly-stat">
+                        <div class="weekly-stat-number" id="weeklyCompleted">0</div>
+                        <div class="weekly-stat-label">Tasks Completed</div>
+                    </div>
+                    <div class="weekly-stat">
+                        <div class="weekly-stat-number" id="weeklyCreated">0</div>
+                        <div class="weekly-stat-label">Tasks Created</div>
+                    </div>
+                    <div class="weekly-stat">
+                        <div class="weekly-stat-number" id="completionRate">0%</div>
+                        <div class="weekly-stat-label">Completion Rate</div>
+                    </div>
+                    <div class="weekly-stat">
+                        <div class="weekly-stat-number" id="streakDays">0</div>
+                        <div class="weekly-stat-label">Day Streak</div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-title">Daily Completion This Week</div>
+                    <div class="chart" id="weeklyChart"></div>
+                </div>
+
+                <div class="motivational-message" id="motivationalMessage">
+                    <p>Keep up the great work! You're making excellent progress.</p>
+                </div>
+
+                <button class="continue-btn" onclick="closeModal()">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize
+        let todos = JSON.parse(localStorage.getItem('todos')) || [];
+        let analytics = JSON.parse(localStorage.getItem('analytics')) || {
+            lastVisit: Date.now(),
+            dailyCompletions: {},
+            totalCompleted: 0,
+            totalCreated: 0,
+            streak: 0
+        };
+        let currentFilter = 'all';
+
+        // Display current date
+        const dateEl = document.getElementById('currentDate');
+        const today = new Date();
+        dateEl.textContent = today.toLocaleDateString('en-US', { 
+            weekday: 'long', 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+        });
+
+        // Sparkle effect on interactions
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => sparkle.remove(), 1000);
+        }
+
+        // Check if a week has passed
+        function checkWeeklyReport() {
+            const lastVisit = new Date(analytics.lastVisit);
+            const daysSinceLastVisit = Math.floor((Date.now() - analytics.lastVisit) / (1000 * 60 * 60 * 24));
+            
+            if (daysSinceLastVisit >= 7) {
+                setTimeout(() => showWeeklyReport(), 1000);
+                analytics.lastVisit = Date.now();
+                saveAnalytics();
+            }
+        }
+
+        // Add todo
+        document.getElementById('addBtn').addEventListener('click', addTodo);
+        document.getElementById('todoInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') addTodo();
+        });
+
+        function addTodo() {
+            const input = document.getElementById('todoInput');
+            const text = input.value.trim();
+            
+            if (text) {
+                todos.push({
+                    id: Date.now(),
+                    text: text,
+                    completed: false,
+                    createdAt: Date.now()
+                });
+                input.value = '';
+                
+                // Track creation
+                const dateKey = getDateKey(Date.now());
+                analytics.totalCreated++;
+                
+                saveTodos();
+                saveAnalytics();
+                renderTodos();
+                
+                // Create sparkle effect
+                const btn = document.getElementById('addBtn');
+                const rect = btn.getBoundingClientRect();
+                createSparkle(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            }
+        }
+
+        // Toggle todo completion
+        function toggleTodo(id) {
+            const todo = todos.find(t => t.id === id);
+            const wasCompleted = todo.completed;
+            
+            todos = todos.map(t => 
+                t.id === id ? { ...t, completed: !t.completed, completedAt: !t.completed ? Date.now() : null } : t
+            );
+            
+            // Track completion
+            if (!wasCompleted && todo) {
+                const dateKey = getDateKey(Date.now());
+                analytics.dailyCompletions[dateKey] = (analytics.dailyCompletions[dateKey] || 0) + 1;
+                analytics.totalCompleted++;
+                updateStreak();
+            } else if (wasCompleted && todo) {
+                const dateKey = getDateKey(todo.completedAt || Date.now());
+                if (analytics.dailyCompletions[dateKey]) {
+                    analytics.dailyCompletions[dateKey]--;
+                    analytics.totalCompleted--;
+                } }
+        
+        saveTodos();
+        saveAnalytics();
+        renderTodos();
+    }
+
+    // Delete todo
+    function deleteTodo(id) {
+        todos = todos.filter(todo => todo.id !== id);
+        saveTodos();
+        renderTodos();
+    }
+
+    // Filter todos
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentFilter = btn.dataset.filter;
+            renderTodos();
+        });
+    });
+
+    // Render todos
+    function renderTodos() {
+        const todoList = document.getElementById('todoList');
+        const filteredTodos = todos.filter(todo => {
+            if (currentFilter === 'active') return !todo.completed;
+            if (currentFilter === 'completed') return todo.completed;
+            return true;
+        });
+
+        if (filteredTodos.length === 0) {
+            todoList.innerHTML = `
+                <div class="empty-state">
+                    <p>✨ No tasks ${currentFilter === 'all' ? 'yet' : currentFilter}. Add one to get started!</p>
+                </div>
+            `;
+        } else {
+            todoList.innerHTML = filteredTodos.map(todo => `
+                <li class="todo-item ${todo.completed ? 'completed' : ''}">
+                    <div class="checkbox ${todo.completed ? 'checked' : ''}" onclick="toggleTodo(${todo.id})"></div>
+                    <span class="todo-text">${todo.text}</span>
+                    <button class="delete-btn" onclick="deleteTodo(${todo.id})">Delete</button>
+                </li>
+            `).join('');
+        }
+
+        updateStats();
+    }
+
+    // Update statistics
+    function updateStats() {
+        document.getElementById('totalCount').textContent = todos.length;
+        document.getElementById('activeCount').textContent = todos.filter(t => !t.completed).length;
+        document.getElementById('completedCount').textContent = todos.filter(t => t.completed).length;
+    }
+
+    // Get date key for tracking
+    function getDateKey(timestamp) {
+        const date = new Date(timestamp);
+        return `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
+    }
+
+    // Update streak
+    function updateStreak() {
+        const today = getDateKey(Date.now());
+        let streak = 0;
+        let currentDate = new Date();
+        
+        while (true) {
+            const key = getDateKey(currentDate);
+            if (analytics.dailyCompletions[key] && analytics.dailyCompletions[key] > 0) {
+                streak++;
+                currentDate.setDate(currentDate.getDate() - 1);
+            } else {
+                break;
+            }
+        }
+        
+        analytics.streak = streak;
+    }
+
+    // Show weekly report
+    function showWeeklyReport() {
+        const modal = document.getElementById('weeklyModal');
+        modal.classList.add('show');
+        
+        // Calculate weekly stats
+        const last7Days = getLast7Days();
+        let weeklyCompleted = 0;
+        let weeklyCreated = 0;
+        
+        last7Days.forEach(dateKey => {
+            weeklyCompleted += analytics.dailyCompletions[dateKey] || 0;
+        });
+        
+        // Count tasks created in last 7 days
+        const weekAgo = Date.now() - (7 * 24 * 60 * 60 * 1000);
+        weeklyCreated = todos.filter(t => t.createdAt >= weekAgo).length;
+        
+        const completionRate = weeklyCreated > 0 ? Math.round((weeklyCompleted / weeklyCreated) * 100) : 0;
+        
+        // Update modal content
+        document.getElementById('reportPeriod').textContent = `Last 7 Days Summary`;
+        document.getElementById('weeklyCompleted').textContent = weeklyCompleted;
+        document.getElementById('weeklyCreated').textContent = weeklyCreated;
+        document.getElementById('completionRate').textContent = `${completionRate}%`;
+        document.getElementById('streakDays').textContent = analytics.streak;
+        
+        // Set rating
+        setRating(completionRate);
+        
+        // Create chart
+        createWeeklyChart(last7Days);
+        
+        // Set motivational message
+        setMotivationalMessage(completionRate, weeklyCompleted);
+    }
+
+    // Close modal
+    function closeModal() {
+        const modal = document.getElementById('weeklyModal');
+        modal.classList.remove('show');
+    }
+
+    // Get last 7 days
+    function getLast7Days() {
+        const days = [];
+        for (let i = 6; i >= 0; i--) {
+            const date = new Date();
+            date.setDate(date.getDate() - i);
+            days.push(getDateKey(date));
+        }
+        return days;
+    }
+
+    // Create weekly chart
+    function createWeeklyChart(days) {
+        const chart = document.getElementById('weeklyChart');
+        const maxValue = Math.max(...days.map(d => analytics.dailyCompletions[d] || 0), 1);
+        
+        const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        
+        chart.innerHTML = days.map((dateKey, index) => {
+            const value = analytics.dailyCompletions[dateKey] || 0;
+            const height = maxValue > 0 ? (value / maxValue) * 100 : 0;
+            const date = new Date(dateKey);
+            const dayName = dayNames[date.getDay()];
+            
+            return `
+                <div class="bar-container">
+                    <div class="bar" style="height: ${Math.max(height, 10)}%; animation-delay: ${index * 0.1}s">
+                        <span class="bar-value">${value}</span>
+                    </div>
+                    <div class="bar-label">${dayName}</div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    // Set rating based on performance
+    function setRating(completionRate) {
+        let emoji, text, description;
+        
+        if (completionRate >= 80) {
+            emoji = '🎉';
+            text = 'Excellent!';
+            description = "You're absolutely crushing it! Keep up the amazing work!";
+        } else if (completionRate >= 60) {
+            emoji = '🌟';
+            text = 'Great Job!';
+            description = "You're doing really well! Just a bit more to reach excellence!";
+        } else if (completionRate >= 40) {
+            emoji = '👍';
+            text = 'Good Progress';
+            description = "You're making solid progress. Keep pushing forward!";
+        } else if (completionRate >= 20) {
+            emoji = '💪';
+            text = 'Keep Going';
+            description = "Every task completed is a step forward. You've got this!";
+        } else {
+            emoji = '🌱';
+            text = 'Getting Started';
+            description = "Rome wasn't built in a day. Small steps lead to big achievements!";
+        }
+        
+        document.getElementById('ratingEmoji').textContent = emoji;
+        document.getElementById('ratingText').textContent = text;
+        document.getElementById('ratingDescription').textContent = description;
+    }
+
+    // Set motivational message
+    function setMotivationalMessage(completionRate, completed) {
+        const messages = {
+            high: [
+                "You're on fire! 🔥 Your dedication is truly inspiring!",
+                "Wow! You completed so many tasks this week. You're unstoppable!",
+                "Your productivity is through the roof! Keep this momentum going!"
+            ],
+            medium: [
+                "Great work this week! You're making steady progress towards your goals.",
+                "You're building great habits! Consistency is key to success.",
+                "Nice job! You're getting better every day. Keep it up!"
+            ],
+            low: [
+                "Every journey starts with a single step. You're on the right path!",
+                "Don't be discouraged! Next week is a fresh start to do even better.",
+                "Remember: Progress, not perfection. You're learning and growing!"
+            ]
+        };
+        
+        let messageArray;
+        if (completionRate >= 60) {
+            messageArray = messages.high;
+        } else if (completionRate >= 30) {
+            messageArray = messages.medium;
+        } else {
+            messageArray = messages.low;
+        }
+        
+        const randomMessage = messageArray[Math.floor(Math.random() * messageArray.length)];
+        document.getElementById('motivationalMessage').innerHTML = `<p>${randomMessage}</p>`;
+    }
+
+    // Save functions
+    function saveTodos() {
+        localStorage.setItem('todos', JSON.stringify(todos));
+    }
+
+    function saveAnalytics() {
+        localStorage.setItem('analytics', JSON.stringify(analytics));
+    }
+
+    // Close modal on outside click
+    document.getElementById('weeklyModal').addEventListener('click', (e) => {
+        if (e.target.id === 'weeklyModal') {
+            closeModal();
+        }
+    });
+
+    // Initial render and check
+    renderTodos();
+    checkWeeklyReport();
+</script>
+</body>
+</html>
